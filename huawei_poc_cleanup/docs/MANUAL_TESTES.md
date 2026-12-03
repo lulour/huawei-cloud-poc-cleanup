@@ -2,7 +2,7 @@
 
 Kit de testes e operação do script de encerramento de PoCs
 
-Preparado para Luciano Lourenço em 03/12/2026. Motor de limpeza: versão 1.0.2. Uso previsto: Huawei Cloud pública internacional, em uma conta exclusiva de PoC.
+Preparado para Luciano Lourenço em 03/12/2026. Motor de limpeza: versão 1.1.0. Uso previsto: Huawei Cloud pública internacional, em uma conta exclusiva de PoC.
 
 Comece pelos testes locais e pelo inventário de leitura. Execute a exclusão somente quando todos os recursos da conta puderem ser descartados. Este script atua nos projetos e regiões descobertos; ele não oferece um filtro por tag, nome ou único recurso.
 
@@ -14,18 +14,19 @@ As chamadas dos adaptadores foram relacionadas aos modelos e metadados HTTP dos 
 
 ## 1. O que este kit permite testar
 
-O kit reúne o motor de limpeza, o catálogo de operações, dependências fixadas, exemplos de configuração, relatórios fictícios, testes automatizados e ferramentas auxiliares. As ações automáticas do motor permanecem iguais; a revisão 1.0.1 registra explicitamente a lacuna de MaaS. Os auxiliares facilitam a instalação, o teste e a leitura das evidências.
+O kit reúne o motor de limpeza, o catálogo de operações, dependências fixadas, exemplos de configuração, relatórios fictícios, testes automatizados e ferramentas auxiliares. A versão 1.1.0 acrescenta o agendamento do encerramento com alertas por e-mail, o termo de aceite e o encerramento guiado; a revisão 1.0.1 registra explicitamente a lacuna de MaaS. Os auxiliares facilitam a instalação, o teste e a leitura das evidências.
 
 Há 50 adaptadores de inventário no catálogo: 49 possuem uma ação automática e o adaptador de cotas HSS é de auditoria. OBS e assinaturas possuem tratamento específico adicional. A cobertura exata está em coverage.csv e coverage.json. O pacote não cobre universalmente todos os produtos Huawei Cloud e não certifica custo zero.
 
 | Etapa | Acessa a nuvem? | Altera recursos na nuvem? | Quando executar |
 | --- | --- | --- | --- |
 | Integridade, testes locais e exemplo fictício | Não | Não | Primeiro, sem credenciais |
+| Agendamento, aceite e alertas por e-mail | Não (somente SMTP) | Não | No início da PoC |
 | plan | Sim | Não | Para descobrir e revisar os alvos |
-| apply | Sim | Sim | Somente na conta integralmente descartável |
+| apply / guiado | Sim | Sim | Somente na conta integralmente descartável, na data programada |
 | audit | Sim | Não | Para verificar o que permaneceu |
 
-O fluxo de trabalho é: verificar o pacote, instalar dependências, testar localmente, gerar plano, revisar, excluir e auditar. Preencha docs/CHECKLIST_TESTES.csv para registrar o resultado de cada etapa.
+O fluxo de trabalho é: verificar o pacote, instalar dependências, testar localmente, gerar plano, revisar, excluir e auditar. Preencha docs/CHECKLIST_TESTES.csv para registrar o resultado de cada etapa. Versão em inglês: docs/TEST_MANUAL.en.md.
 
 ## 2. Arquivos e requisitos
 
@@ -39,8 +40,13 @@ O fluxo de trabalho é: verificar o pacote, instalar dependências, testar local
 | tools/check_local.py | Executa testes e selfcheck com conexões de rede bloqueadas |
 | tools/cloud_session.py | Solicita credenciais ocultas e executa plan, apply ou audit |
 | tools/review_report.py | Resume um JSON local sem acessar a nuvem |
-| menu.py | Menu interativo que executa os passos deste manual com status e confirmações |
-| tests/ | 31 testes do motor, 4 dos auxiliares e 6 do menu |
+| menu.py | Menu interativo (pt-BR/en) com os 16 passos deste manual, status e confirmações |
+| schedule.example.json | Modelo de agendamento: datas, alertas, destinatários e SMTP |
+| tools/poc_schedule.py | Controle de datas, alertas por e-mail e agendador diário do sistema |
+| tools/acceptance.py | Exibição do termo, registro e envio do aceite |
+| tools/notify.py e tools/i18n.py | Envio SMTP com TLS e textos em português/inglês |
+| docs/DISCLAIMER.pt-BR.md e docs/DISCLAIMER.en.md | Termo de ciência e aceite (modelo para revisão jurídica) |
+| tests/ | 31 testes do motor, 4 dos auxiliares, 10 do menu, 12 de agendamento e 8 de aceite |
 | examples/ | Relatório fictício e explicação para praticar a leitura |
 | docs/ | Manual, checklist, mapa de operações e evidências locais |
 | postman/ | Coleção de 5 operações MaaS e ambiente sem credenciais |
@@ -102,7 +108,7 @@ O resultado esperado desta versão é:
 {
   "network_connections_blocked": true,
   "uses_real_credentials": false,
-  "tests_run": 41,
+  "tests_run": 65,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
@@ -194,13 +200,14 @@ Não edite plan.json para remover alvos. O hash deve rejeitar edições. Esta ve
 
 Exclusões de dados e recursos são permanentes. O teste integrado precisa ter seu conjunto esperado documentado antes da execução, incluindo dados, discos, backups, rede, logs e buckets. O motor não cria novos backups automaticamente.
 
-Confirme que o plano foi gerado com a mesma configuração, está dentro da validade e não contém consultas sem verificação. Confira também as lacunas fora do catálogo. Para executar, substitua SEU_ACCOUNT_ID pelo identificador real, sem aspas angulares:
+Confirme que o plano foi gerado com a mesma configuração, está dentro da validade e não contém consultas sem verificação. Confira também as lacunas fora do catálogo. O caminho recomendado é o encerramento guiado (seção 18). Para executar a exclusão passo a passo, registre o aceite de execução (seção 17) e depois execute, substituindo SEU_ACCOUNT_ID pelo identificador real, sem aspas angulares:
 
 ```bash
+python tools/acceptance.py accept --kind execution --plan plan.json
 python tools/cloud_session.py apply --config config.json --plan plan.json --confirm-domain SEU_ACCOUNT_ID --acknowledge-data-loss
 ```
 
-A linha acima é um único comando, mesmo se aparecer quebrada visualmente no documento. O auxiliar exige os dois argumentos destrutivos antes de solicitar credenciais e compara o Account ID digitado ao argumento. O motor repete suas próprias validações de identidade e plano.
+Cada linha acima é um único comando, mesmo se aparecer quebrada visualmente no documento. O auxiliar exige os dois argumentos destrutivos e um aceite de execução válido para a mesma conta e o mesmo plano antes de solicitar credenciais e compara o Account ID digitado ao argumento. O motor repete suas próprias validações de identidade e plano.
 
 Antes das exclusões, o motor verifica os controllers AS/CCE. Controller novo ou consulta não confirmada interrompe a execução. CCE periódico recebe a preparação de cascata antes de um eventual cancelamento BSS. Grupos e clusters devem desaparecer antes das fases dependentes.
 
@@ -248,11 +255,11 @@ Abra o report.json da pasta de execução indicada no evento finished. Para resu
 | 0 em apply/audit | As consultas implementadas não encontraram pendências listadas; não é certificação universal |
 | 1 no motor | Erro fatal, por exemplo configuração, identidade ou plano inválido |
 | 2 no motor | Consultas, recursos, assinaturas, conciliação ou execução com pendências |
-| 2 no auxiliar | Também pode significar uso inválido, antes de acessar a nuvem |
+| 2 no auxiliar | Também pode significar uso inválido ou aceite de execução ausente, antes de acessar a nuvem |
 
 No PowerShell, consulte $LASTEXITCODE imediatamente após o comando. No Bash, consulte echo $? antes de executar outro comando.
 
-Considere o teste local aprovado quando houver 41 testes aprovados, selfcheck=0 e integridade válida antes de alterações locais. Considere o teste integrado tecnicamente encerrado quando cada alvo esperado tiver ausência confirmada ou uma pendência justificada, sem confundir itens pendentes com aprovação de limpeza total.
+Considere o teste local aprovado quando houver 65 testes aprovados, selfcheck=0 e integridade válida antes de alterações locais. Considere o teste integrado tecnicamente encerrado quando cada alvo esperado tiver ausência confirmada ou uma pendência justificada, sem confundir itens pendentes com aprovação de limpeza total.
 
 Para encerrar a conta PoC quanto a custo, revise também os serviços fora do catálogo, contratos e consumo por período no Billing Center. O Config pode atualizar com atraso; a conciliação de cobrança inclui mês atual e anterior e pode conter registros históricos. Essa revisão deve distinguir lançamento posterior de consumo novo.
 
@@ -268,16 +275,19 @@ Parar ECS pode manter custos de discos, IPs e banda; consulte a [documentação 
 | reports/<data>/report.json | Inventário, consultas não verificadas, conciliação e falhas |
 | reports/<data>/coverage.json | Catálogo e lacunas da versão em execução |
 | reports/<data>/events.jsonl | Uma linha JSON por evento operacional |
+| reports/schedule_events.jsonl | Avisos enviados ou com falha e encerramento marcado como concluído |
+| reports/acceptance_delivery.jsonl | Situação do envio de cada comprovante de aceite |
+| acceptances/*.json e *.md | Comprovantes de aceite (agendamento e execução) |
 | docs/CHECKLIST_TESTES.csv | Registro manual de resultado, evidência e situação por cenário |
 
-Não há relatório real da sua conta dentro do kit: os únicos relatórios distribuídos são exemplos fictícios e evidências de testes locais. Os relatórios reais podem conter Account ID, Resource IDs, nomes e regiões. Revise esses dados antes de compartilhar e nunca acrescente AK/SK ou Security Token às evidências.
+Não há relatório real da sua conta dentro do kit: os únicos relatórios distribuídos são exemplos fictícios e evidências de testes locais. Os relatórios reais e os comprovantes de aceite podem conter Account ID, Resource IDs, nomes, regiões e dados pessoais (nome, e-mail). Revise esses dados antes de compartilhar e nunca acrescente AK/SK, Security Token ou a senha SMTP às evidências.
 
 ## 12. Diagnóstico e retomada
 
 | Sintoma | Ação |
 | --- | --- |
 | ModuleNotFoundError | Instale requirements.txt com o mesmo Python usado para executar |
-| passed=false em integridade | Compare o arquivo apontado com o pacote original; a configuração nova config.json não faz parte do manifesto |
+| passed=false em integridade | Compare o arquivo apontado com o pacote original; config.json, schedule.json, acceptances/ e secrets/ não fazem parte do manifesto |
 | Sem entrada oculta de senha | Use um terminal interativo local; não informe segredo em comando literal |
 | Account ID diferente/não autorizado | Confira conta, credencial e diferença entre Account ID e Project ID |
 | HTTP 401/403 ou token expirado | Corrija autorização/validade e gere outro plano; não trate como recurso ausente |
@@ -289,6 +299,9 @@ Não há relatório real da sua conta dentro do kit: os únicos relatórios dist
 | Falha parcial de OBS | Confira WORM, retenção, permissões e conteúdo remanescente |
 | Cancelamento BSS recusado | Confira contrato, elegibilidade e transações em andamento |
 | Código 2 com tudo aparentemente apagado | Examine errors, RMS, billing.subscriptions, conciliação histórica e falhas registradas |
+| apply recusado por falta de aceite | Registre o aceite de execução do plano atual (menu, passo 12/13, ou acceptance.py accept --kind execution) |
+| E-mail de alerta não recebido | Confira reports/schedule_events.jsonl, rode poc_schedule.py test-email e verifique host, porta, segurança, remetente e senha |
+| Fuso horário não encontrado (Windows) | Instale novamente o requirements.txt (pacote tzdata) |
 
 Se ajustar código, catálogo ou configuração, execute os testes pertinentes e gere um plano novo. Mudanças nos arquivos distribuídos também alteram seus hashes: preserve o ZIP original para comparar com a cópia modificada.
 
@@ -314,4 +327,68 @@ A referência docs/MAAS_REFERENCIA_HUAWEI.md e suas versões PDF/Word descrevem 
 
 As páginas de operações de endpoints consultadas restringem suporte a CN-Hong Kong. MaaS não está integrado ao apply do motor: a mera presença dos adaptadores ModelArts não demonstra limpeza do MaaS. Consulte o relatório de validação documental e o inventário real antes de concluir o encerramento da PoC.
 
-A versão do motor é 1.0.2; gere planos novos com esta versão (planos 1.0.1 são recusados). Nenhuma chamada MaaS foi enviada durante a preparação.
+A versão do motor é 1.1.0; gere planos novos com esta versão (planos anteriores são recusados). Nenhuma chamada MaaS foi enviada durante a preparação.
+
+## 16. Agendamento do encerramento e alertas por e-mail
+
+### Descrição
+
+O agendamento registra a data de encerramento da PoC e envia avisos por e-mail ao cliente, ao parceiro e ao time de atendimento. Exemplo: PoC de 30 dias com encerramento em 03/01/2027 e aviso 3 dias antes, em 31/12/2026. O agendador não exclui recursos: a exclusão exige credenciais, que o kit não grava, e é feita por um responsável no passo 13 do menu.
+
+### Pré-requisitos
+
+- Servidor SMTP com TLS (STARTTLS na porta 587 ou SSL na porta 465) e, se houver login, uma senha de app.
+- E-mails de pelo menos um contato do cliente e de um contato do parceiro ou do atendimento.
+- Uma máquina que fique ligada no horário diário configurado. Se ela estiver desligada, o aviso pendente é enviado no próximo disparo ou ao abrir o menu.
+
+### Procedimento
+
+1. No menu, execute o passo 6 e informe idioma, fuso horário, empresa, Account ID, início da PoC, data de encerramento, dias de aviso, lembrete após a data, horário diário, destinatários e dados do SMTP.
+2. Se o SMTP exigir login, informe a senha. Ela é gravada somente em `secrets/smtp_password` (permissão 0600), ou pode ser fornecida pela variável `POC_SMTP_PASSWORD`.
+3. Ao final, o menu oferece o termo de aceite (seção 17).
+4. Execute o passo 8, opção 3, para enviar um e-mail de teste, e a opção 4 para ver o conteúdo do próximo alerta sem enviá-lo.
+5. Execute o passo 8, opção 1, para instalar a tarefa diária (crontab no Linux/macOS, Agendador de Tarefas no Windows).
+
+### Resultado esperado
+
+| Data (exemplo) | Aviso |
+| --- | --- |
+| Até 30/12/2026 | Nenhum |
+| 31/12/2026 | Alerta "Encerramento em 3 dia(s)" |
+| 03/01/2027 | "Encerramento programado para HOJE" |
+| 04/01/2027 em diante | "ATRASADO", a cada `overdue_reminder_days` dias, até marcar como concluído |
+
+Cada aviso é enviado uma única vez. Uma falha de envio fica registrada em `reports/schedule_events.jsonl` e é repetida na execução seguinte. Para conferir sem esperar a data:
+
+```bash
+python tools/poc_schedule.py tick --dry-run --today 2026-12-31
+python tools/poc_schedule.py status
+```
+
+Depois do encerramento, marque-o como concluído no passo 9 ou no final do passo 13, e remova a tarefa diária no passo 8, opção 2.
+
+## 17. Termo de aceite (disclaimer)
+
+### Descrição
+
+O termo está em `docs/DISCLAIMER.pt-BR.md` e `docs/DISCLAIMER.en.md`. Ele é um modelo: revise-o com o jurídico do parceiro antes de usá-lo com clientes. O menu exibe um aviso ao abrir e oferece o termo completo quando não há aceite registrado para o agendamento.
+
+| Tipo | Quando | Validade |
+| --- | --- | --- |
+| Aceite de agendamento (`setup`) | Passo 6 ou 7 | Para o Account ID e a data programada. Mudar a data exige novo aceite |
+| Aceite de execução (`execution`) | Passos 12 e 13, imediatamente antes da exclusão | Para o hash exato do `plan.json`, por 24 horas |
+
+### Procedimento e resultado esperado
+
+1. Leia o termo exibido e o contexto (empresa, conta, datas, modo de assinaturas e, na execução, o plano).
+2. Informe nome, e-mail, cargo, empresa e Account ID e digite `EU ACEITO` (em inglês, `I ACCEPT`). Qualquer outra frase cancela sem registrar.
+3. Confira os arquivos `acceptances/aceite_<tipo>_<conta>_<data>.json` e `.md`.
+4. Confira o e-mail enviado ao parceiro e ao atendimento, com cópia para o cliente e para quem aceitou, com os dois arquivos anexados.
+
+O registro contém data/hora UTC, computador, usuário do sistema, versão do kit, hash do termo exibido e `record_sha256`. `python tools/acceptance.py verify ARQUIVO.json` detecta alterações; o hash não é uma assinatura digital. Se o e-mail falhar, reenvie com `python tools/acceptance.py send ARQUIVO.json` ou encaminhe os arquivos manualmente.
+
+Sem um aceite de execução válido para a mesma conta e o mesmo plano, `tools/cloud_session.py apply` recusa a execução antes de pedir credenciais.
+
+## 18. Encerramento guiado na data programada
+
+O passo 13 (ou `python tools/cloud_session.py guided`) pede Account ID, AK e SK uma única vez e executa, na mesma sessão: plano somente leitura, resumo para revisão, confirmação de limpeza parcial se houver consultas não verificadas, confirmação de antecipação se a data ainda não chegou, aceite de execução, apply e auditoria. No final, ele pergunta se o agendamento deve ser marcado como concluído, o que interrompe os lembretes. As credenciais não são gravadas.

@@ -6,3 +6,6 @@ plan.json
 reports/
 .env
 .env.*
+schedule.json
+acceptances/
+secrets/

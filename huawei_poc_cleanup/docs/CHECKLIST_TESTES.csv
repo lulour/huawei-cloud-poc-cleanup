@@ -14,3 +14,10 @@ T12,Auditoria real,python tools/cloud_session.py audit,Pendências documentadas;
 T13,MaaS local opcional,node postman/test_guard.cjs,13 cenários simulados aprovados; nenhuma chamada HTTP,,,NAO EXECUTADO
 T14,MaaS consulta manual,Importar coleção e ambiente; executar GETs da pasta 01,Validar escopo IAM e região; HTTP 200 e paginação/completude verificadas,,,NAO EXECUTADO
 T15,MaaS alteração manual opcional,Executar uma requisição de alteração em alvo descartável; consultar depois,Alteração confirmada na consulta; evidência separada do apply; conferir backend e cobrança,,,NAO EXECUTADO
+T16,Agendamento,menu.py passo 6,schedule.json válido; avisos calculados (ex.: 31/12/2026 para 03/01/2027),,,NAO EXECUTADO
+T17,E-mail de teste,menu.py passo 8 opção 3,E-mail recebido por cliente; parceiro e atendimento,,,NAO EXECUTADO
+T18,Simulação de alerta,python tools/poc_schedule.py tick --dry-run --today 2026-12-31,Conteúdo do alerta exibido; nada enviado,,,NAO EXECUTADO
+T19,Agendador diário,menu.py passo 8 opção 1,Tarefa criada (crontab/Agendador de Tarefas); status mostra agendador=sim,,,NAO EXECUTADO
+T20,Aceite do agendamento,menu.py passo 7,Termo exibido; JSON e MD em acceptances/; e-mail ao parceiro/atendimento,,,NAO EXECUTADO
+T21,Bloqueio sem aceite,python tools/cloud_session.py apply --confirm-domain ID --acknowledge-data-loss,Recusa antes de pedir credenciais; código 2,,,NAO EXECUTADO
+T22,Encerramento guiado opcional,menu.py passo 13 na conta descartável,Plano; aceite de execução; apply; auditoria; agendamento concluído,,,NAO EXECUTADO
