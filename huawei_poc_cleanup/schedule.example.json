@@ -1,0 +1,16 @@
+{
+  "language": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "customer": {"company": "Cliente Exemplo Ltda", "account_id": "0123456789abcdef0123456789abcdef"},
+  "poc_start_date": "2026-12-04",
+  "execution_date": "2027-01-03",
+  "alert_days_before": [3],
+  "overdue_reminder_days": 1,
+  "notify_time": "09:00",
+  "recipients": {
+    "customer": ["ti@cliente.example"],
+    "partner": ["poc@parceiro.example"],
+    "support": ["atendimento@parceiro.example"]
+  },
+  "smtp": {"host": "smtp.office365.com", "port": 587, "security": "starttls", "username": "alertas@parceiro.example", "from": "alertas@parceiro.example"}
+}

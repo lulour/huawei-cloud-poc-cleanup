@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 from catalog import CATALOG, BY_KEY, KNOWN_GAPS, serializable
 
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 ROOT = Path(__file__).resolve().parent
 MISSING = object()
 

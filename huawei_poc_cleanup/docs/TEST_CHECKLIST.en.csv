@@ -1,0 +1,23 @@
+﻿ID,Stage,Action,Expected result,Obtained result,Evidence,Status
+T01,Integrity,python tools/check_integrity.py,passed=true; no file changed,,,NOT RUN
+T02,Tests without cloud,python tools/check_local.py,65 tests; 0 failures; selfcheck 0; passed=true,,,NOT RUN
+T03,Reading the example,python tools/review_report.py examples/report_demo.json,3 resources; 1 unverified query; zero_cost_certified=false,,,NOT RUN
+T04,Apply guard,python tools/cloud_session.py apply,Refused before asking credentials; code 2,,,NOT RUN
+T05,Configuration,Copy config.example.json; review Account ID and permissions,subscription_action=report; dedicated PoC account,,,NOT RUN
+T06,Real read-only plan,python tools/cloud_session.py plan,Plan generated; account/projects/resources reviewed; unverified queries handled,,,NOT RUN
+T07,Plan review,python tools/review_report.py plan.json,"Review resources, errors, subscriptions and gaps; do not edit the plan",,,NOT RUN
+T08,OBS,Check stats of all buckets and the owner,"Versions, delete markers and multipart identified; blocks recorded",,,NOT RUN
+T09,Optional integrated deletion,Run apply only on the entirely disposable account,Confirmed absence or explicit failure; no resource presumed absent from HTTP 403/404,,,NOT RUN
+T10,AS/CCE,"If there are controllers, check events.jsonl",Controllers disappear before the dependent phases,,,NOT RUN
+T11,Optional subscriptions,Select the desired mode; generate a new plan; check BSS,report does not change contracts; cancellations are requests verifiable by order_id,,,NOT RUN
+T12,Real audit,python tools/cloud_session.py audit,Pending items documented; check consumption by period in the Billing Center,,,NOT RUN
+T13,Optional local MaaS,node postman/test_guard.cjs,13 simulated scenarios passed; no HTTP call,,,NOT RUN
+T14,Manual MaaS query,Import collection and environment; run the GETs of folder 01,Validate IAM scope and region; HTTP 200 and pagination/completeness checked,,,NOT RUN
+T15,Optional manual MaaS change,Run one change request on a disposable target; query afterwards,Change confirmed by the query; evidence separate from apply; check backend and billing,,,NOT RUN
+T16,Schedule,menu.py step 6,Valid schedule.json; alerts computed (e.g. 2026-12-31 for 2027-01-03),,,NOT RUN
+T17,Test e-mail,menu.py step 8 option 3,E-mail received by customer; partner and support,,,NOT RUN
+T18,Alert simulation,python tools/poc_schedule.py tick --dry-run --today 2026-12-31,Alert content shown; nothing sent,,,NOT RUN
+T19,Daily scheduler,menu.py step 8 option 1,Task created (crontab/Task Scheduler); status shows scheduler=yes,,,NOT RUN
+T20,Schedule acceptance,menu.py step 7,Statement shown; JSON and MD in acceptances/; e-mail to partner/support,,,NOT RUN
+T21,Guard without acceptance,python tools/cloud_session.py apply --confirm-domain ID --acknowledge-data-loss,Refused before asking credentials; code 2,,,NOT RUN
+T22,Optional guided teardown,menu.py step 13 on the disposable account,Plan; execution acceptance; apply; audit; schedule completed,,,NOT RUN

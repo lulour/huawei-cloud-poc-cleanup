@@ -1,6 +1,6 @@
 # Encerramento de PoCs — Huawei Cloud pública
 
-Versão 1.0.2 • Preparado em 03/12/2026 • Python 3.10+ • Conta exclusiva de PoC, estação internacional com endpoints `myhuaweicloud.com`.
+Versão 1.1.0 • Preparado em 03/12/2026 • Python 3.10+ • Conta exclusiva de PoC, estação internacional com endpoints `myhuaweicloud.com`. English version: `README.en.md`.
 
 O pacote fornece um script executável para inventariar e excluir recursos de PoC, esvaziar e excluir buckets OBS e auditar pendências. Há **50 adaptadores de inventário de serviços, dos quais 49 possuem ação automática**, além do tratamento específico de OBS e de assinaturas no Billing Center. A matriz exata está em `coverage.csv`.
 
@@ -9,12 +9,65 @@ O pacote fornece um script executável para inventariar e excluir recursos de Po
 ## Menu interativo (recomendado)
 
 ```bash
-python menu.py            # menu com os passos 1–11 e status de cada um
-python menu.py --list     # apenas lista os passos e o status registrado
-python menu.py --run 1,3-4  # executa passos não destrutivos sem o menu
+python menu.py              # menu com os 16 passos e o status de cada um
+python menu.py --lang en    # menu, e-mails e aceite em inglês (English: README.en.md)
+python menu.py --list       # apenas lista os passos e o status registrado
+python menu.py --run 1,3-4  # executa passos não interativos sem abrir o menu
 ```
 
-O menu orquestra os mesmos auxiliares descritos abaixo (`tools/*.py` e `cleanup.py`), não pede nem grava credenciais (isso continua com `tools/cloud_session.py`) e registra somente o status dos passos em `reports/menu_state.json`. O passo 7 pré-verifica o plano (validade, versão, modo de assinaturas e consultas não verificadas). O apply (passo 8) só roda pelo menu interativo e exige o Account ID igual ao do plano e a frase `CONFIRMO EXCLUSAO PERMANENTE`, além das validações do próprio motor.
+| Passo | O que faz | Nuvem |
+| --- | --- | --- |
+| 1–4 | Integridade, dependências, testes locais e relatório fictício | Não |
+| 5 | Cria `config.json` e define o tratamento das assinaturas | Não |
+| 6 | **Agenda o encerramento**: datas, alertas, destinatários e SMTP (`schedule.json`) | Não |
+| 7 | **Exibe o termo (disclaimer) e registra o aceite** do agendamento | Não |
+| 8 | Instala/remove o agendador diário do sistema, envia e-mail de teste ou simula o próximo alerta | Não |
+| 9 | Status do agendamento, envio de aviso pendente e marcação de concluído | Não |
+| 10–11 | Gera e revisa o plano (somente leitura) | Sim |
+| 12 | Exclusão manual: novo aceite de execução + apply | Sim, destrutivo |
+| 13 | **Encerramento guiado**: plano → revisão → aceite de execução → apply → auditoria, com credenciais digitadas uma vez | Sim, destrutivo |
+| 14–16 | Auditoria, resumo do último relatório e teste do bloqueio Postman MaaS | 14: sim |
+
+O menu orquestra os auxiliares (`tools/*.py` e `cleanup.py`), não pede nem grava AK/SK (isso continua com `tools/cloud_session.py`) e registra o status dos passos em `reports/menu_state.json`. Ao abrir, ele exibe o aviso de exclusão permanente, oferece o termo de aceite se ainda não houver aceite para o agendamento e envia avisos pendentes caso a máquina estivesse desligada no horário do agendador. Os passos de nuvem e de exclusão só rodam no modo interativo.
+
+## Agendamento do encerramento e alertas
+
+O agendamento define a data de encerramento da PoC e quando avisar. Exemplo: PoC de 30 dias com encerramento em **03/01/2027** e aviso **3 dias antes**, em **31/12/2026**.
+
+| Momento | O que acontece |
+| --- | --- |
+| Data − N dias (`alert_days_before`, ex.: `[3]` ou `[7, 3, 1]`) | E-mail de alerta para cliente, parceiro e atendimento |
+| Data programada | E-mail "encerramento programado para HOJE" com instruções do passo 13 |
+| Depois da data | Lembrete a cada `overdue_reminder_days` dias até o encerramento ser marcado como concluído |
+
+Como funciona:
+
+1. O passo 6 grava `schedule.json` (modelo: `schedule.example.json`). A senha SMTP não fica nesse arquivo: o kit a lê de `POC_SMTP_PASSWORD` ou de `secrets/smtp_password` (permissão 0600), necessária para o agendador enviar sem ninguém presente. Prefira uma senha de app.
+2. O passo 8 instala uma tarefa diária no próprio computador (crontab no Linux/macOS, Agendador de Tarefas no Windows) que roda `python tools/poc_schedule.py tick` no horário `notify_time`. Cada execução envia no máximo um aviso e não repete avisos já enviados. Se o envio falhar, ele é repetido na próxima execução.
+3. **A exclusão não é automática.** Ela exige credenciais da nuvem, que o kit não grava. Na data programada, um responsável executa o passo 13. O agendador só controla datas e e-mails.
+
+A máquina precisa estar ligada no horário. Se estiver desligada, o próximo disparo, ou a abertura do menu, envia somente o aviso mais relevante (por exemplo, depois da data, apenas o de atraso). Comandos úteis:
+
+```bash
+python tools/poc_schedule.py status                    # fase, dias restantes, aviso pendente
+python tools/poc_schedule.py tick --dry-run --today 2026-12-31   # simula o aviso de uma data
+python tools/poc_schedule.py test-email                # envia um e-mail de teste
+python tools/poc_schedule.py complete                  # marca como concluído e encerra os alertas
+python tools/poc_schedule.py uninstall                 # remove a tarefa diária
+```
+
+## Termo de aceite (disclaimer)
+
+O texto está em `docs/DISCLAIMER.pt-BR.md` e `docs/DISCLAIMER.en.md`. **Ele é um modelo e deve ser revisado pelo jurídico do parceiro antes do uso com clientes.** Há dois aceites:
+
+| Aceite | Quando | Vinculado a |
+| --- | --- | --- |
+| `setup` | Ao agendar (passo 6/7) | Account ID e data programada. Mudar a data exige novo aceite |
+| `execution` | Antes de cada exclusão (passos 12/13) | Hash exato do `plan.json`, válido por 24 h |
+
+O aceite exige nome, e-mail, cargo, empresa, Account ID e a frase `EU ACEITO` (ou `I ACCEPT`). O comprovante é salvo em `acceptances/` como JSON e Markdown, com data/hora UTC, computador, usuário do sistema, versão do kit, hash do texto exibido e `record_sha256`. Ele é enviado por e-mail ao parceiro e ao atendimento, com cópia para o cliente e para quem aceitou. O hash detecta alterações acidentais; **não é assinatura digital**. Se o e-mail falhar, os arquivos ficam salvos para envio manual ou para `python tools/acceptance.py send ARQUIVO.json`.
+
+`tools/cloud_session.py apply` recusa a exclusão sem um aceite de execução válido para a mesma conta e o mesmo plano. Rodar `cleanup.py apply` diretamente continua possível para uso avançado, mas não passa por esse controle; o fluxo suportado é o menu ou o `cloud_session.py`.
 
 ## Como executar
 
@@ -100,7 +153,7 @@ O plano vale por 24 horas por padrão. Mudanças no catálogo, conta ou configur
 
 ### 5. Exclusão
 
-Depois de revisar o plano:
+Depois de revisar o plano, o caminho suportado é o encerramento guiado (passo 13 do menu ou `python tools/cloud_session.py guided`), ou o passo 12. O comando do motor, para uso avançado, é:
 
 ```bash
 python cleanup.py apply \
@@ -165,6 +218,7 @@ O CCE usa `delete_obs=false`: buckets são esvaziados pelo tratamento OBS, que c
 - WAF, DBSS, DEW, assinaturas/funcionalidades adicionais de segurança, serviços de Marketplace, suporte, reservas, savings plans e pacotes.
 - Backups/cofres com retenção imutável, OBS com WORM/legal hold, sistemas de arquivos paralelos e recursos sob proteção de exclusão.
 - Serviços não integrados ao Config, fora do catálogo, em outra estação ou ocultos por permissões IAM.
+- Ainda não confirmados na documentação oficial (revise antes de um apply real): se o security group `default` pode ser excluído; se o filtro `owner` do IMS espera o Account ID ou o Project ID; e se recursos mantidos de propósito (IAM, chaves KMS padrão) impedem o `audit` de retornar 0.
 
 Esses itens não são removidos de forma universal por esta versão. O arquivo `coverage.json` também os acompanha. Um inventário vazio no Config não demonstra que a conta inteira está vazia.
 
@@ -183,9 +237,10 @@ Esses itens não são removidos de forma universal por esta versão. O arquivo `
 ```bash
 python -m unittest discover -s tests -v
 python cleanup.py selfcheck
+python tools/check_local.py      # ambos, com rede bloqueada: 65 testes esperados
 ```
 
-Os testes usam APIs simuladas. Verificam paginação, identificação da conta, guarda de execução, integridade do plano, cascata CCE periódico antes do cancelamento, espera por exclusão assíncrona, IDs novos, falhas de consulta e limpeza OBS com mais de mil entradas. **Não houve teste integrado nem exclusão de recursos em uma conta Huawei Cloud real.**
+Os testes usam APIs e servidor SMTP simulados. Verificam paginação, identificação da conta, guarda de execução, integridade do plano, cascata CCE periódico antes do cancelamento, espera por exclusão assíncrona, IDs novos, falhas de consulta, limpeza OBS com mais de mil entradas, datas dos alertas, recuperação após máquina desligada, nova tentativa após falha de e-mail, registros de aceite e recusa do `apply` sem aceite. **Não houve teste integrado nem exclusão de recursos em uma conta Huawei Cloud real.**
 
 Para ampliar a cobertura, adicione adaptadores explícitos em `catalog.py` usando operações dos SDKs oficiais, valide parâmetros e dependências na documentação, execute os testes e `selfcheck` e gere um plano novo. Não derive automaticamente um DELETE a partir do nome de um recurso RMS: IDs, escopos, contratos e dependências diferem entre serviços.
 
@@ -206,6 +261,14 @@ Para ampliar a cobertura, adicione adaptadores explícitos em `catalog.py` usand
 - Assinaturas BSS internacional: https://support.huaweicloud.com/intl/zh-cn/api-oce/api_order_00021.html
 - Cancelamento de assinatura BSS: https://support.huaweicloud.com/api-oce/api_order_00019.html
 - Cancelamento de renovação: https://support.huaweicloud.com/intl/zh-cn/api-bpconsole/api_order_00023.html
+
+## Alterações da versão 1.1.0
+
+- Agendamento do encerramento com data programada, alertas por e-mail (SMTP com TLS) antes da data, no dia e depois dela, e tarefa diária do sistema (crontab ou Agendador de Tarefas).
+- Termo de aceite (disclaimer) exibido no menu, com registro JSON/Markdown e envio ao parceiro e ao atendimento. Aceite de execução vinculado ao plano e exigido por `cloud_session.py apply`.
+- Encerramento guiado (`cloud_session.py guided` / passo 13) com credenciais digitadas uma única vez.
+- Menu, e-mails, aceite e documentação em português e inglês (`README.en.md`, `START_HERE.md`, `docs/*.en.md`).
+- Nova dependência `tzdata` (fusos horários no Windows). Motor 1.1.0: planos anteriores precisam ser gerados novamente.
 
 ## Alterações da versão 1.0.2
 
