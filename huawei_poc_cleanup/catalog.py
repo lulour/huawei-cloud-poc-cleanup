@@ -20,6 +20,9 @@ class Adapter:
     # Audit-only entries keep visible paid resources that have no reviewed teardown.
     note: str = ""
     pre_delete: tuple | None = None
+    # API page-size limits documented in the official SDK request models.
+    max_page_size: int | None = None
+    page_size_choices: tuple | None = None
 
 
 def A(key, service, version, list_op, items, delete_op, arg, *, id_path="id", **kw):
@@ -39,7 +42,8 @@ CATALOG = [
       note="Cascade storage/network deletion. Periodic nodes require BSS unsubscription."),
     A("functiongraph.functions", "functiongraph", "v2", "ListFunctions", "functions", "DeleteFunction",
       "function_urn", id_path="func_urn", order=20, pagination="function_marker", name_path="func_name"),
-    A("modelarts.notebooks", "modelarts", "v1", "ListNotebooks", "data", "DeleteNotebook", "id", order=20, pre_delete=("StopNotebook", {"id": "$id"})),
+    A("modelarts.notebooks", "modelarts", "v1", "ListNotebooks", "data", "DeleteNotebook", "id", order=20, pre_delete=("StopNotebook", {"id": "$id"}),
+      page_size_choices=(10, 20, 50)),
     A("modelarts.inference", "modelarts", "v1", "ListInferServices", "data", "BatchDeleteInferServices",
       {"body": {"service_ids": ["$id"]}}, order=20,
       pre_delete=("StopInferService", {"service_id": "$id"})),
@@ -50,7 +54,7 @@ CATALOG = [
       id_path="metadata.name", name_path="metadata.name", order=35, pagination="none"),
     A("ecs.servers", "ecs", "v2", "ListServersDetails", "servers", "DeleteServers",
       {"body": {"servers": [{"id": "$id"}], "delete_publicip": True, "delete_volume": True}},
-      order=40),
+      order=40, pagination="page", note="ListServersDetails offset is a page number starting at 1."),
     A("ddm.instances", "ddm", "v1", "ListInstances", "instances", "DeleteInstance",
       {"instance_id": "$id", "delete_rds_data": "true"}, order=30),
     A("rds.instances", "rds", "v3", "ListInstances", "instances", "DeleteInstance", "instance_id", order=40),
@@ -61,10 +65,14 @@ CATALOG = [
       {"cluster_id": "$id", "body": {"keep_last_manual_snapshot": 0}}, order=40, pagination="none"),
     A("dcs.instances", "dcs", "v2", "ListInstances", "instances", "DeleteSingleInstance", "instance_id", order=40,
       id_path="instance_id"),
-    A("kafka.instances", "kafka", "v2", "ListInstances", "instances", "DeleteInstance", "instance_id", id_path="instance_id", order=40),
-    A("rabbitmq.instances", "rabbitmq", "v2", "ListInstancesDetails", "instances", "DeleteInstance", "instance_id", id_path="instance_id", order=40),
-    A("rocketmq.instances", "rocketmq", "v2", "ListInstances", "instances", "DeleteInstance", "instance_id", id_path="instance_id", order=40),
-    A("css.clusters", "css", "v1", "ListClustersDetails", "clusters", "DeleteCluster", "cluster_id", order=40),
+    A("kafka.instances", "kafka", "v2", "ListInstances", "instances", "DeleteInstance", "instance_id", id_path="instance_id", order=40,
+      max_page_size=50),
+    A("rabbitmq.instances", "rabbitmq", "v2", "ListInstancesDetails", "instances", "DeleteInstance", "instance_id", id_path="instance_id", order=40,
+      max_page_size=50),
+    A("rocketmq.instances", "rocketmq", "v2", "ListInstances", "instances", "DeleteInstance", "instance_id", id_path="instance_id", order=40,
+      max_page_size=50),
+    A("css.clusters", "css", "v1", "ListClustersDetails", "clusters", "DeleteCluster", "cluster_id", order=40,
+      pagination="offset_from_1", note="ListClustersDetails offset starts at 1."),
     A("cbr.backups", "cbr", "v1", "ListBackups", "backups", "DeleteBackup", "backup_id", order=50),
     A("cbr.vaults", "cbr", "v1", "ListVault", "vaults", "DeleteVault", "vault_id", order=55),
     A("rds.backups", "rds", "v3", "ListBackups", "backups", "DeleteManualBackup", "backup_id",

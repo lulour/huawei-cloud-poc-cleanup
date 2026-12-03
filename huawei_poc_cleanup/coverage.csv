@@ -6,7 +6,7 @@ modelarts.notebooks,modelarts.v1,ListNotebooks,DeleteNotebook,"{""id"": ""$id""}
 modelarts.inference,modelarts.v1,ListInferServices,BatchDeleteInferServices,"{""body"": {""service_ids"": [""$id""]}}",20,
 modelarts.training,modelarts.v1,ListTrainingJobs,DeleteTrainingJob,"{""training_job_id"": ""$id""}",20,
 modelarts.pools,modelarts.v1,ListPools,DeletePool,"{""pool_name"": ""$id""}",35,
-ecs.servers,ecs.v2,ListServersDetails,DeleteServers,"{""body"": {""servers"": [{""id"": ""$id""}], ""delete_publicip"": true, ""delete_volume"": true}}",40,
+ecs.servers,ecs.v2,ListServersDetails,DeleteServers,"{""body"": {""servers"": [{""id"": ""$id""}], ""delete_publicip"": true, ""delete_volume"": true}}",40,ListServersDetails offset is a page number starting at 1.
 ddm.instances,ddm.v1,ListInstances,DeleteInstance,"{""instance_id"": ""$id"", ""delete_rds_data"": ""true""}",30,
 rds.instances,rds.v3,ListInstances,DeleteInstance,"{""instance_id"": ""$id""}",40,
 gaussdb.mysql,gaussdb.v3,ListGaussMySqlInstances,DeleteGaussMySqlInstance,"{""instance_id"": ""$id""}",40,
@@ -17,7 +17,7 @@ dcs.instances,dcs.v2,ListInstances,DeleteSingleInstance,"{""instance_id"": ""$id
 kafka.instances,kafka.v2,ListInstances,DeleteInstance,"{""instance_id"": ""$id""}",40,
 rabbitmq.instances,rabbitmq.v2,ListInstancesDetails,DeleteInstance,"{""instance_id"": ""$id""}",40,
 rocketmq.instances,rocketmq.v2,ListInstances,DeleteInstance,"{""instance_id"": ""$id""}",40,
-css.clusters,css.v1,ListClustersDetails,DeleteCluster,"{""cluster_id"": ""$id""}",40,
+css.clusters,css.v1,ListClustersDetails,DeleteCluster,"{""cluster_id"": ""$id""}",40,ListClustersDetails offset starts at 1.
 cbr.backups,cbr.v1,ListBackups,DeleteBackup,"{""backup_id"": ""$id""}",50,
 cbr.vaults,cbr.v1,ListVault,DeleteVault,"{""vault_id"": ""$id""}",55,
 rds.backups,rds.v3,ListBackups,DeleteManualBackup,"{""backup_id"": ""$id""}",35,

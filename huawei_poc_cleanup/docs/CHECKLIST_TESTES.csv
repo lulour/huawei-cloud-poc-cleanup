@@ -1,6 +1,6 @@
 ﻿ID,Etapa,Acao,Resultado esperado,Resultado obtido,Evidencia,Situacao
 T01,Integridade,python tools/check_integrity.py,passed=true; nenhum arquivo alterado,,,NAO EXECUTADO
-T02,Testes sem nuvem,python tools/check_local.py,32 testes; 0 falhas; selfcheck 0; passed=true,,,NAO EXECUTADO
+T02,Testes sem nuvem,python tools/check_local.py,41 testes; 0 falhas; selfcheck 0; passed=true,,,NAO EXECUTADO
 T03,Leitura de exemplo,python tools/review_report.py examples/report_demo.json,3 recursos; 1 consulta não verificada; zero_cost_certified=false,,,NAO EXECUTADO
 T04,Guarda de apply,python tools/cloud_session.py apply,Recusa antes de solicitar credenciais; código 2,,,NAO EXECUTADO
 T05,Configuração,Copiar config.example.json; revisar Account ID e permissões,subscription_action=report; conta exclusiva de PoC,,,NAO EXECUTADO

@@ -1,10 +1,20 @@
 # Encerramento de PoCs — Huawei Cloud pública
 
-Versão 1.0.1 • Preparado em 03/12/2026 • Python 3.10+ • Conta exclusiva de PoC, estação internacional com endpoints `myhuaweicloud.com`.
+Versão 1.0.2 • Preparado em 03/12/2026 • Python 3.10+ • Conta exclusiva de PoC, estação internacional com endpoints `myhuaweicloud.com`.
 
 O pacote fornece um script executável para inventariar e excluir recursos de PoC, esvaziar e excluir buckets OBS e auditar pendências. Há **50 adaptadores de inventário de serviços, dos quais 49 possuem ação automática**, além do tratamento específico de OBS e de assinaturas no Billing Center. A matriz exata está em `coverage.csv`.
 
 **Esta versão não cobre universalmente todos os produtos/tipos de recurso da Huawei Cloud e não certifica custo zero.** Para atender à totalidade de uma conta concreta, execute o inventário, confira os serviços presentes e resolva as pendências e lacunas indicadas. Sem inventariar a conta, prometer cobertura integral seria incorreto. APIs disponíveis, autorizações, versões e retenções variam entre regiões.
+
+## Menu interativo (recomendado)
+
+```bash
+python menu.py            # menu com os passos 1–11 e status de cada um
+python menu.py --list     # apenas lista os passos e o status registrado
+python menu.py --run 1,3-4  # executa passos não destrutivos sem o menu
+```
+
+O menu orquestra os mesmos auxiliares descritos abaixo (`tools/*.py` e `cleanup.py`), não pede nem grava credenciais (isso continua com `tools/cloud_session.py`) e registra somente o status dos passos em `reports/menu_state.json`. O passo 7 pré-verifica o plano (validade, versão, modo de assinaturas e consultas não verificadas). O apply (passo 8) só roda pelo menu interativo e exige o Account ID igual ao do plano e a frase `CONFIRMO EXCLUSAO PERMANENTE`, além das validações do próprio motor.
 
 ## Como executar
 
@@ -30,7 +40,7 @@ No Windows, use Python 3.10+ e ative o ambiente com `.venv\Scripts\Activate.ps1`
 | `config.example.json` | Exclui alvos técnicos; apenas lista assinaturas. |
 | `config.unsubscribe.example.json` | Também solicita cancelamento completo das assinaturas elegíveis, incluindo o período atual e renovações futuras. |
 
-Para o objetivo de descomissionar a conta PoC, incluindo assinaturas que possam renovar:
+No primeiro teste mantenha `report` (ver `COMECE_AQUI.md`). Somente quando o objetivo for descomissionar a conta PoC, incluindo assinaturas que possam renovar, e depois de revisar um plano em `report`:
 
 ```bash
 cp config.unsubscribe.example.json config.json
@@ -196,6 +206,15 @@ Para ampliar a cobertura, adicione adaptadores explícitos em `catalog.py` usand
 - Assinaturas BSS internacional: https://support.huaweicloud.com/intl/zh-cn/api-oce/api_order_00021.html
 - Cancelamento de assinatura BSS: https://support.huaweicloud.com/api-oce/api_order_00019.html
 - Cancelamento de renovação: https://support.huaweicloud.com/intl/zh-cn/api-bpconsole/api_order_00023.html
+
+## Alterações da versão 1.0.2
+
+Correções validadas contra a documentação embutida nos modelos dos SDKs oficiais (versão 3.1.225):
+
+- ECS `ListServersDetails`: `offset` é número de página iniciando em 1, não deslocamento de registros. A 1.0.1 pedia a página 100 depois da primeira e omitia servidores além do 100º. Nova paginação `page`.
+- CSS `ListClustersDetails`: `offset` começa em 1. Nova paginação `offset_from_1`.
+- ModelArts `ListNotebooks` aceita `limit` somente 10, 20 ou 50; Kafka, RabbitMQ e RocketMQ aceitam no máximo 50. A 1.0.1 enviava 100, o que pode deixar essas consultas como não verificadas em todos os projetos e bloquear o apply. O catálogo agora declara esses limites.
+- Novo `menu.py` e 9 testes adicionais. O catálogo mudou: planos da 1.0.1 precisam ser gerados novamente.
 
 ## Revisão documental Huawei e MaaS
 

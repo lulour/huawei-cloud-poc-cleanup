@@ -38,6 +38,27 @@ class CoreTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in rows], ["a","b","c"])
         self.assertEqual([call[0][3]["offset"] for call in sdk.calls],[0,2])
 
+    def test_ecs_page_pagination_uses_one_based_page_numbers(self):
+        sdk = Pages([{"items": [{"id": "a"}, {"id": "b"}]}, {"items": [{"id": "c"}, {"id": "d"}]}, {"items": [{"id": "e"}]}])
+        rows = list(c.read_pages(sdk,"s","v","List","items",pagination="page",page_size=2))
+        self.assertEqual([r["id"] for r in rows], ["a","b","c","d","e"])
+        self.assertEqual([call[0][3]["offset"] for call in sdk.calls],[1,2,3])
+        self.assertEqual(BY_KEY["ecs.servers"].pagination, "page")
+
+    def test_css_offset_starts_at_one(self):
+        sdk = Pages([{"items": [{"id": "a"}, {"id": "b"}]}, {"items": [{"id": "c"}]}])
+        list(c.read_pages(sdk,"s","v","List","items",pagination="offset_from_1",page_size=2))
+        self.assertEqual([call[0][3]["offset"] for call in sdk.calls],[1,3])
+        self.assertEqual(BY_KEY["css.clusters"].pagination, "offset_from_1")
+
+    def test_documented_page_size_limits_are_respected(self):
+        self.assertEqual(c.adapter_page_size(BY_KEY["modelarts.notebooks"], 100), 50)
+        self.assertEqual(c.adapter_page_size(BY_KEY["modelarts.notebooks"], 30), 20)
+        self.assertEqual(c.adapter_page_size(BY_KEY["modelarts.notebooks"], 5), 10)
+        for key in ("kafka.instances", "rabbitmq.instances", "rocketmq.instances"):
+            self.assertEqual(c.adapter_page_size(BY_KEY[key], 100), 50)
+        self.assertEqual(c.adapter_page_size(BY_KEY["ecs.servers"], 100), 100)
+
     def test_body_offset_does_not_mutate_original_args(self):
         sdk = Pages([{"items": [{"id":"1"},{"id":"2"}]}, {"items": []}])
         args = {"body": {"only_main_resource": 1}}

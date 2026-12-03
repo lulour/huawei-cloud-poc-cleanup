@@ -19,7 +19,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "Controller; force deletion. ECS swept separately.",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "cce.clusters",
@@ -49,7 +51,9 @@
       "parent_arg": null,
       "name_path": "metadata.name",
       "note": "Cascade storage/network deletion. Periodic nodes require BSS unsubscription.",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "functiongraph.functions",
@@ -69,7 +73,9 @@
       "parent_arg": null,
       "name_path": "func_name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "modelarts.notebooks",
@@ -94,6 +100,12 @@
         {
           "id": "$id"
         }
+      ],
+      "max_page_size": null,
+      "page_size_choices": [
+        10,
+        20,
+        50
       ]
     },
     {
@@ -123,7 +135,9 @@
         {
           "service_id": "$id"
         }
-      ]
+      ],
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "modelarts.training",
@@ -151,7 +165,9 @@
             "action_type": "terminate"
           }
         }
-      ]
+      ],
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "modelarts.pools",
@@ -171,7 +187,9 @@
       "parent_arg": null,
       "name_path": "metadata.name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "ecs.servers",
@@ -193,13 +211,15 @@
         }
       },
       "order": 40,
-      "pagination": "offset",
+      "pagination": "page",
       "list_args": null,
       "parent": null,
       "parent_arg": null,
       "name_path": "name",
-      "note": "",
-      "pre_delete": null
+      "note": "ListServersDetails offset is a page number starting at 1.",
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "ddm.instances",
@@ -220,7 +240,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "rds.instances",
@@ -240,7 +262,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "gaussdb.mysql",
@@ -260,7 +284,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "gaussdb.opengauss",
@@ -280,7 +306,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dds.instances",
@@ -300,7 +328,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dws.clusters",
@@ -323,7 +353,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dcs.instances",
@@ -343,7 +375,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "kafka.instances",
@@ -363,7 +397,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": 50,
+      "page_size_choices": null
     },
     {
       "key": "rabbitmq.instances",
@@ -383,7 +419,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": 50,
+      "page_size_choices": null
     },
     {
       "key": "rocketmq.instances",
@@ -403,7 +441,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": 50,
+      "page_size_choices": null
     },
     {
       "key": "css.clusters",
@@ -417,13 +457,15 @@
         "cluster_id": "$id"
       },
       "order": 40,
-      "pagination": "offset",
+      "pagination": "offset_from_1",
       "list_args": null,
       "parent": null,
       "parent_arg": null,
       "name_path": "name",
-      "note": "",
-      "pre_delete": null
+      "note": "ListClustersDetails offset starts at 1.",
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "cbr.backups",
@@ -443,7 +485,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "cbr.vaults",
@@ -463,7 +507,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "rds.backups",
@@ -485,7 +531,9 @@
       "parent_arg": "instance_id",
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "gaussdb.opengauss_backups",
@@ -507,7 +555,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dds.backups",
@@ -529,7 +579,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "ddm.backups",
@@ -549,7 +601,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dws.snapshots",
@@ -569,7 +623,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "evs.snapshots",
@@ -589,7 +645,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "evs.volumes",
@@ -609,7 +667,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "sfsturbo.shares",
@@ -629,7 +689,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "ims.images",
@@ -655,7 +717,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "nat.snat",
@@ -676,7 +740,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "nat.dnat",
@@ -697,7 +763,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "nat.gateways",
@@ -717,7 +785,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "elb.loadbalancers",
@@ -743,7 +813,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "vpcep.endpoints",
@@ -763,7 +835,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "cfw.firewalls",
@@ -783,7 +857,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "Protections/associations can block deletion; periodic billing via BSS.",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "er.attachments",
@@ -804,7 +880,9 @@
       "parent_arg": "er_id",
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "er.routers",
@@ -826,7 +904,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "eip.addresses",
@@ -846,7 +926,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "eip.shared_bandwidth",
@@ -868,7 +950,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "secmaster.workspaces",
@@ -892,7 +976,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "Workspace deletion does not itself cancel a paid SecMaster subscription.",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "lts.streams",
@@ -913,7 +999,9 @@
       "parent_arg": "log_group_id",
       "name_path": "log_stream_name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "lts.groups",
@@ -933,7 +1021,9 @@
       "parent_arg": null,
       "name_path": "log_group_name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "smn.topics",
@@ -953,7 +1043,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dns.public_zones",
@@ -973,7 +1065,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "dns.private_zones",
@@ -993,7 +1087,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "vpc.security_groups",
@@ -1013,7 +1109,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "vpc.subnets",
@@ -1034,7 +1132,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "vpc.vpcs",
@@ -1054,7 +1154,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     },
     {
       "key": "hss.quotas",
@@ -1072,7 +1174,9 @@
       "parent_arg": null,
       "name_path": "name",
       "note": "Audit only: disable pay-per-use host protection and unsubscribe paid quotas in HSS/BSS.",
-      "pre_delete": null
+      "pre_delete": null,
+      "max_page_size": null,
+      "page_size_choices": null
     }
   ],
   "known_coverage_gaps": [

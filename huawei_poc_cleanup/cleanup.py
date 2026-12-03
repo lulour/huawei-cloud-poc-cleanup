@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 from catalog import CATALOG, BY_KEY, KNOWN_GAPS, serializable
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 ROOT = Path(__file__).resolve().parent
 MISSING = object()
 
@@ -208,6 +208,10 @@ def read_pages(sdk, service, version, op, items, args=None, scope=None,
     while True:
         p = copy.deepcopy(params)
         if pagination == "offset": p.update(limit=page_size, offset=offset)
+        # ECS ListServersDetails: offset is a 1-based page number (official SDK model).
+        elif pagination == "page": p.update(limit=page_size, offset=offset // page_size + 1)
+        # CSS ListClustersDetails: offset 1 means "start from the first cluster".
+        elif pagination == "offset_from_1": p.update(limit=page_size, offset=offset + 1)
         elif pagination == "body_offset": p.setdefault("body", {}).update(limit=page_size, offset=offset)
         elif pagination == "start_number": p.update(limit=page_size, start_number=offset)
         elif pagination == "iam_page": p.update(per_page=page_size, page=offset // page_size + 1)
@@ -245,6 +249,17 @@ def read_pages(sdk, service, version, op, items, args=None, scope=None,
         if str(nxt) == str(marker):
             raise CleanupError(f"Cursor repetido: {service}.{op}")
         marker = nxt
+
+
+def adapter_page_size(adapter, requested):
+    """Respect per-API page limits documented in the official SDK models."""
+    size = requested
+    if adapter.max_page_size:
+        size = min(size, adapter.max_page_size)
+    if adapter.page_size_choices:
+        allowed = [v for v in adapter.page_size_choices if v <= size]
+        size = max(allowed) if allowed else min(adapter.page_size_choices)
+    return size
 
 
 def discover_scopes(sdk, cfg):
@@ -309,7 +324,7 @@ class Scanner:
             if parent: params[adapter.parent_arg] = parent["id"]
             items = read_pages(self.sdk, adapter.service, adapter.version, adapter.list_op,
                                adapter.items, params, scope, adapter.pagination,
-                               adapter.id_path, self.cfg["page_size"])
+                               adapter.id_path, adapter_page_size(adapter, self.cfg["page_size"]))
             records.extend(record(adapter, item, scope, parent["id"] if parent else None) for item in items)
         cache[adapter.key] = records
         return records

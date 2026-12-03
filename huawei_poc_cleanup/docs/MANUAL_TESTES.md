@@ -2,7 +2,7 @@
 
 Kit de testes e operação do script de encerramento de PoCs
 
-Preparado para Luciano Lourenço em 03/12/2026. Motor de limpeza: versão 1.0.1. Uso previsto: Huawei Cloud pública internacional, em uma conta exclusiva de PoC.
+Preparado para Luciano Lourenço em 03/12/2026. Motor de limpeza: versão 1.0.2. Uso previsto: Huawei Cloud pública internacional, em uma conta exclusiva de PoC.
 
 Comece pelos testes locais e pelo inventário de leitura. Execute a exclusão somente quando todos os recursos da conta puderem ser descartados. Este script atua nos projetos e regiões descobertos; ele não oferece um filtro por tag, nome ou único recurso.
 
@@ -39,7 +39,8 @@ O fluxo de trabalho é: verificar o pacote, instalar dependências, testar local
 | tools/check_local.py | Executa testes e selfcheck com conexões de rede bloqueadas |
 | tools/cloud_session.py | Solicita credenciais ocultas e executa plan, apply ou audit |
 | tools/review_report.py | Resume um JSON local sem acessar a nuvem |
-| tests/ | 28 testes do motor e 4 testes dos auxiliares |
+| menu.py | Menu interativo que executa os passos deste manual com status e confirmações |
+| tests/ | 31 testes do motor, 4 dos auxiliares e 6 do menu |
 | examples/ | Relatório fictício e explicação para praticar a leitura |
 | docs/ | Manual, checklist, mapa de operações e evidências locais |
 | postman/ | Coleção de 5 operações MaaS e ambiente sem credenciais |
@@ -101,7 +102,7 @@ O resultado esperado desta versão é:
 {
   "network_connections_blocked": true,
   "uses_real_credentials": false,
-  "tests_run": 32,
+  "tests_run": 41,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
@@ -251,7 +252,7 @@ Abra o report.json da pasta de execução indicada no evento finished. Para resu
 
 No PowerShell, consulte $LASTEXITCODE imediatamente após o comando. No Bash, consulte echo $? antes de executar outro comando.
 
-Considere o teste local aprovado quando houver 32 testes aprovados, selfcheck=0 e integridade válida antes de alterações locais. Considere o teste integrado tecnicamente encerrado quando cada alvo esperado tiver ausência confirmada ou uma pendência justificada, sem confundir itens pendentes com aprovação de limpeza total.
+Considere o teste local aprovado quando houver 41 testes aprovados, selfcheck=0 e integridade válida antes de alterações locais. Considere o teste integrado tecnicamente encerrado quando cada alvo esperado tiver ausência confirmada ou uma pendência justificada, sem confundir itens pendentes com aprovação de limpeza total.
 
 Para encerrar a conta PoC quanto a custo, revise também os serviços fora do catálogo, contratos e consumo por período no Billing Center. O Config pode atualizar com atraso; a conciliação de cobrança inclui mês atual e anterior e pode conter registros históricos. Essa revisão deve distinguir lançamento posterior de consumo novo.
 
@@ -313,4 +314,4 @@ A referência docs/MAAS_REFERENCIA_HUAWEI.md e suas versões PDF/Word descrevem 
 
 As páginas de operações de endpoints consultadas restringem suporte a CN-Hong Kong. MaaS não está integrado ao apply do motor: a mera presença dos adaptadores ModelArts não demonstra limpeza do MaaS. Consulte o relatório de validação documental e o inventário real antes de concluir o encerramento da PoC.
 
-A versão do motor é 1.0.1; gere planos novos com esta versão. Nenhuma chamada MaaS foi enviada durante a preparação.
+A versão do motor é 1.0.2; gere planos novos com esta versão (planos 1.0.1 são recusados). Nenhuma chamada MaaS foi enviada durante a preparação.
