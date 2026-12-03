@@ -1,0 +1,61 @@
+{
+  "checked_on": "2026-12-03",
+  "tests": 13,
+  "passed": true,
+  "method": "isolated JavaScript VM with mocked Postman context",
+  "live_requests_sent": false,
+  "results": [
+    {
+      "name": "read_with_valid_local_vars",
+      "passed": true
+    },
+    {
+      "name": "read_without_token",
+      "passed": true
+    },
+    {
+      "name": "wrong_region",
+      "passed": true
+    },
+    {
+      "name": "wrong_host",
+      "passed": true
+    },
+    {
+      "name": "delete_default_denied",
+      "passed": true
+    },
+    {
+      "name": "put_default_denied",
+      "passed": true
+    },
+    {
+      "name": "ack_without_explicit_host",
+      "passed": true
+    },
+    {
+      "name": "wrong_project_confirmation",
+      "passed": true
+    },
+    {
+      "name": "explicit_delete",
+      "passed": true
+    },
+    {
+      "name": "explicit_deactivate",
+      "passed": true
+    },
+    {
+      "name": "missing_endpoint_id",
+      "passed": true
+    },
+    {
+      "name": "missing_key_id",
+      "passed": true
+    },
+    {
+      "name": "explicit_key_delete",
+      "passed": true
+    }
+  ]
+}

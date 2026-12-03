@@ -1,0 +1,68 @@
+{
+  "checked_on": "2026-12-03",
+  "automatic_in_cleanup_py": false,
+  "examples_in_postman": true,
+  "live_api_tested": false,
+  "operations": [
+    {
+      "operation": "Querying Custom Endpoints",
+      "method": "GET",
+      "path": "/v1/{project_id}/maas/services/custom-endpoint/endpoint",
+      "expected_status": 200,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0015.html",
+      "constraint": "CN-Hong Kong only"
+    },
+    {
+      "operation": "Enabling or Disabling an Endpoint",
+      "method": "PUT",
+      "path": "/v1/{project_id}/maas/services/custom-endpoint/control/{custom_endpoint_id}",
+      "body": {
+        "action": "deactivate"
+      },
+      "expected_status": 204,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0017.html",
+      "constraint": "CN-Hong Kong only"
+    },
+    {
+      "operation": "Deleting an Endpoint",
+      "method": "DELETE",
+      "path": "/v1/{project_id}/maas/services/custom-endpoint/endpoint/{custom_endpoint_id}",
+      "expected_status": 204,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0016.html",
+      "constraint": "CN-Hong Kong only"
+    },
+    {
+      "operation": "Querying the API Key List",
+      "method": "GET",
+      "path": "/v2/{project_id}/maas/api-auth/api-keys",
+      "query": {
+        "offset": 0,
+        "limit": 30,
+        "order": "desc",
+        "sort_by": "create_at"
+      },
+      "expected_status": 200,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/ListApiKeysV2.html",
+      "permission": "modelarts:apiKey:list"
+    },
+    {
+      "operation": "Deleting an API Key",
+      "method": "DELETE",
+      "path": "/v1/{project_id}/maas/api-auth/api-keys/{key_id}",
+      "expected_status": 200,
+      "expected_result": "success",
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/DeleteApiKey.html",
+      "permission": "modelarts:apiKey:delete"
+    }
+  ],
+  "sources": {
+    "list_endpoints": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0015.html",
+    "delete_endpoint": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0016.html",
+    "control_endpoint": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0017.html",
+    "list_keys": "https://support.huaweicloud.com/intl/en-us/api-maas/ListApiKeysV2.html",
+    "delete_key": "https://support.huaweicloud.com/intl/en-us/api-maas/DeleteApiKey.html",
+    "authentication": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0005.html",
+    "billing": "https://support.huaweicloud.com/intl/zh-cn/price-maas/price-maas-0013.html",
+    "overview": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0002.html"
+  }
+}
