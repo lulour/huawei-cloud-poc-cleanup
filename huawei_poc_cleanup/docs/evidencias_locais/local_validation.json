@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-03T13:45:54.169355+00:00",
+  "network_connections_blocked": true,
+  "uses_real_credentials": false,
+  "tests_run": 32,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "sdk_selfcheck_exit_code": 0,
+  "passed": true
+}

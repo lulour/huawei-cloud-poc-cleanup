@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Huawei Cloud MaaS - referencias de gerenciamento",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Material de apoio baseado na documentacao Huawei. Nao e publicacao oficial. 5 operacoes documentadas; nao integradas ao motor de limpeza. Nenhuma chamada de inferencia."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const env = (name) => pm.environment.get(name);",
+          "const method = pm.request.method;",
+          "const mutation = method === 'PUT' || method === 'DELETE';",
+          "let reason = '';",
+          "if (env('region') !== 'ap-southeast-1') reason = 'Collection limited to the documented CN-Hong Kong target.';",
+          "if (env('control_endpoint') !== 'https://modelarts.ap-southeast-1.myhuaweicloud.com') reason = 'Use the documented control endpoint for this collection.';",
+          "if (!env('project_id') || !env('iam_token')) reason = 'Set project_id and a project-scoped IAM token locally.';",
+          "if (pm.request.url.toString().includes('custom-endpoint') && mutation && !env('custom_endpoint_id')) reason = 'Set the exact disposable endpoint ID.';",
+          "if (method === 'DELETE' && pm.request.url.toString().includes('api-keys/') && !env('key_id')) reason = 'Set the exact disposable API key ID.';",
+          "if (mutation && (env('allow_mutation') !== 'true' || !env('confirm_project_id') || env('confirm_project_id') !== env('project_id'))) reason = 'Mutation blocked: enable explicitly and repeat project_id.';",
+          "if (mutation && env('destructive_base_url') !== env('control_endpoint')) reason = 'Mutation blocked: destructive_base_url must explicitly equal control_endpoint.';",
+          "if (reason) {",
+          "  console.warn(reason);",
+          "  pm.execution.skipRequest();",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Consultas somente leitura",
+      "item": [
+        {
+          "name": "Querying Custom Endpoints",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{iam_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{control_endpoint}}/v1/{{project_id}}/maas/services/custom-endpoint/endpoint",
+            "description": "Referencia Huawei: https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0015.html\nControle MaaS; nao chama inferencia. Exemplo nao integrado ao cleanup.py."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP esperado', () => pm.response.to.have.status(200));",
+                  "pm.test('items e lista', () => pm.expect(pm.response.json().items).to.be.an('array'));",
+                  "pm.test('Inventario de endpoints nao truncado', () => { const r=pm.response.json(); pm.expect(r.items.length).to.eql(r.total); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Querying the API Key List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{iam_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{control_endpoint}}/v2/{{project_id}}/maas/api-auth/api-keys?offset=0&limit=30&order=desc&sort_by=create_at",
+            "description": "Referencia Huawei: https://support.huaweicloud.com/intl/en-us/api-maas/ListApiKeysV2.html\nControle MaaS; nao chama inferencia. Exemplo nao integrado ao cleanup.py."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP esperado', () => pm.response.to.have.status(200));",
+                  "pm.test('api_key_list.items e lista', () => pm.expect(pm.response.json().api_key_list.items).to.be.an('array'));",
+                  "pm.test('Pagina contem todas as chaves ou requer proxima pagina', () => { const r=pm.response.json().api_key_list; pm.expect(r.items.length).to.eql(r.total); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Alteracoes manuais em alvos descartaveis",
+      "item": [
+        {
+          "name": "Enabling or Disabling an Endpoint",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{iam_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{destructive_base_url}}/v1/{{project_id}}/maas/services/custom-endpoint/control/{{custom_endpoint_id}}",
+            "description": "Referencia Huawei: https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0017.html\nControle MaaS; nao chama inferencia. Exemplo nao integrado ao cleanup.py.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"deactivate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP esperado', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deleting an Endpoint",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{iam_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{destructive_base_url}}/v1/{{project_id}}/maas/services/custom-endpoint/endpoint/{{custom_endpoint_id}}",
+            "description": "Referencia Huawei: https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0016.html\nControle MaaS; nao chama inferencia. Exemplo nao integrado ao cleanup.py."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP esperado', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deleting an API Key",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{iam_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{destructive_base_url}}/v1/{{project_id}}/maas/api-auth/api-keys/{{key_id}}",
+            "description": "Referencia Huawei: https://support.huaweicloud.com/intl/en-us/api-maas/DeleteApiKey.html\nControle MaaS; nao chama inferencia. Exemplo nao integrado ao cleanup.py."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP esperado', () => pm.response.to.have.status(200));",
+                  "pm.test('Resultado confirmado pela API', () => pm.expect(pm.response.json().result).to.eql('success'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+﻿Referencia,URL,Conferido em,Nivel de validacao,Integracao no motor
+SDK Python Huawei,https://github.com/huaweicloud/huaweicloud-sdk-python-v3,2026-12-03,Modelos instalados 3.1.225 e metadados HTTP; sem chamada real,50 adaptadores; 49 com acao automatica
+list_endpoints,https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0015.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+delete_endpoint,https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0016.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+control_endpoint,https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0017.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+list_keys,https://support.huaweicloud.com/intl/en-us/api-maas/ListApiKeysV2.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+delete_key,https://support.huaweicloud.com/intl/en-us/api-maas/DeleteApiKey.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+authentication,https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0005.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+billing,https://support.huaweicloud.com/intl/zh-cn/price-maas/price-maas-0013.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"
+overview,https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0002.html,2026-12-03,Documentacao oficial consultada; sem chamada real,"MaaS separado, somente exemplos"

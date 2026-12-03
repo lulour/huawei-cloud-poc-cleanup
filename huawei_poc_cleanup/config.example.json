@@ -1,0 +1,14 @@
+{
+  "domain_id": "",
+  "iam_endpoint": "https://iam.myhuaweicloud.com",
+  "rms_endpoint": "https://rms.myhuaweicloud.com",
+  "billing_endpoint": "https://bss-intl.myhuaweicloud.com",
+  "obs_endpoint": "https://obs.ap-southeast-1.myhuaweicloud.com",
+  "subscription_action": "report",
+  "page_size": 100,
+  "phase_timeout_seconds": 900,
+  "poll_seconds": 15,
+  "plan_max_age_hours": 24,
+  "extra_projects": [],
+  "endpoint_overrides": {}
+}

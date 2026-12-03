@@ -1,0 +1,38 @@
+test_account_mismatch_aborts_discovery (test_cleanup.CoreTests.test_account_mismatch_aborts_discovery) ... ok
+test_apply_refuses_without_explicit_confirmation_before_sdk_init (test_cleanup.CoreTests.test_apply_refuses_without_explicit_confirmation_before_sdk_init) ... ok
+test_body_offset_does_not_mutate_original_args (test_cleanup.CoreTests.test_body_offset_does_not_mutate_original_args) ... ok
+test_marker_without_pageinfo_uses_last_id (test_cleanup.CoreTests.test_marker_without_pageinfo_uses_last_id) ... ok
+test_missing_delete_dependency_is_error (test_cleanup.CoreTests.test_missing_delete_dependency_is_error) ... ok
+test_missing_list_is_error (test_cleanup.CoreTests.test_missing_list_is_error) ... ok
+test_nested_sdk_delete_body (test_cleanup.CoreTests.test_nested_sdk_delete_body) ... ok
+test_nonstandard_project_is_not_silently_skipped (test_cleanup.CoreTests.test_nonstandard_project_is_not_silently_skipped) ... ok
+test_offset_visits_full_last_page_and_terminates (test_cleanup.CoreTests.test_offset_visits_full_last_page_and_terminates) ... ok
+test_repeated_page_is_not_reported_as_complete (test_cleanup.CoreTests.test_repeated_page_is_not_reported_as_complete) ... ok
+test_response_tokens_not_persisted (test_cleanup.CoreTests.test_response_tokens_not_persisted) ... ok
+test_rms_uses_server_marker (test_cleanup.CoreTests.test_rms_uses_server_marker) ... ok
+test_saved_parent_id_is_queried_even_after_parent_disappears (test_cleanup.CoreTests.test_saved_parent_id_is_queried_even_after_parent_disappears) ... ok
+test_tampered_stale_or_wrong_account_plan_is_rejected (test_cleanup.CoreTests.test_tampered_stale_or_wrong_account_plan_is_rejected) ... ok
+test_plan_and_empty_apply_without_network_or_cloud_writes (test_cleanup.EndToEndTests.test_plan_and_empty_apply_without_network_or_cloud_writes) ... ok
+test_cross_account_bucket_owner_is_rejected (test_cleanup.OBSTests.test_cross_account_bucket_owner_is_rejected) ... ok
+test_literal_null_version_id_is_preserved (test_cleanup.OBSTests.test_literal_null_version_id_is_preserved) ... ok
+test_paginated_versions_delete_markers_and_multipart_are_fully_drained (test_cleanup.OBSTests.test_paginated_versions_delete_markers_and_multipart_are_fully_drained) ... ok
+test_partial_http_200_delete_does_not_delete_bucket (test_cleanup.OBSTests.test_partial_http_200_delete_does_not_delete_bucket) ... ok
+test_permission_denied_is_error (test_cleanup.OBSTests.test_permission_denied_is_error) ... ok
+test_failed_controller_phase_stops_before_ecs_and_obs (test_cleanup.RunnerTests.test_failed_controller_phase_stops_before_ecs_and_obs) ... ok
+test_forbidden_inventory_is_not_absence (test_cleanup.RunnerTests.test_forbidden_inventory_is_not_absence) ... ok
+test_new_controller_halts_before_cloud_writes (test_cleanup.RunnerTests.test_new_controller_halts_before_cloud_writes) ... ok
+test_only_planned_ids_deleted_and_async_request_not_resubmitted (test_cleanup.RunnerTests.test_only_planned_ids_deleted_and_async_request_not_resubmitted) ... ok
+test_periodic_cce_presets_before_subscription_cancellation (test_cleanup.RunnerTests.test_periodic_cce_presets_before_subscription_cancellation) ... ok
+test_request_accepted_without_disappearance_is_failure (test_cleanup.RunnerTests.test_request_accepted_without_disappearance_is_failure) ... ok
+test_subscription_cancels_main_only_not_unrelated_children (test_cleanup.RunnerTests.test_subscription_cancels_main_only_not_unrelated_children) ... ok
+test_subscription_report_never_writes (test_cleanup.RunnerTests.test_subscription_report_never_writes) ... ok
+test_cloud_session_credentials_only_in_child_env_and_propagates_exit_code (test_tools.ToolsTests.test_cloud_session_credentials_only_in_child_env_and_propagates_exit_code) ... ok
+test_cloud_session_rejects_apply_before_credential_prompt (test_tools.ToolsTests.test_cloud_session_rejects_apply_before_credential_prompt) ... ok
+test_manifest_detects_changed_missing_and_path_escape (test_tools.ToolsTests.test_manifest_detects_changed_missing_and_path_escape) ... ok
+test_summary_counts_pending_items_without_claiming_zero_cost (test_tools.ToolsTests.test_summary_counts_pending_items_without_claiming_zero_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.300s
+
+OK
+OK: 50 adaptadores conferidos contra os SDKs instalados. Nenhuma API chamada.

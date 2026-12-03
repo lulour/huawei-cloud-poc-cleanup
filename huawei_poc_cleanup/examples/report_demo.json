@@ -1,0 +1,88 @@
+{
+  "sample_only": true,
+  "sample_notice": "EXEMPLO FICTICIO. Nao e um plano executavel e nao representa a conta do usuario.",
+  "created_at": "2026-12-03T12:00:00+00:00",
+  "scopes": [
+    {
+      "region": "ap-southeast-1",
+      "project_id": "DEMO_PROJECT",
+      "name": "Projeto ficticio"
+    }
+  ],
+  "resources": [
+    {
+      "kind": "ecs.servers",
+      "id": "demo-ecs-001",
+      "name": "VM ficticia",
+      "scope": {
+        "region": "ap-southeast-1",
+        "project_id": "DEMO_PROJECT"
+      },
+      "action": "delete"
+    },
+    {
+      "kind": "evs.volumes",
+      "id": "demo-volume-001",
+      "name": "Disco ficticio",
+      "scope": {
+        "region": "ap-southeast-1",
+        "project_id": "DEMO_PROJECT"
+      },
+      "action": "delete"
+    },
+    {
+      "kind": "obs.bucket",
+      "id": "demo-bucket-NAO-REAL",
+      "name": "Bucket ficticio",
+      "scope": {
+        "region": "ap-southeast-1",
+        "project_id": "global"
+      },
+      "action": "empty_and_delete",
+      "stats": {
+        "versions": 1200,
+        "delete_markers": 7,
+        "bytes_all_versions": 3600,
+        "multipart_uploads": 1005
+      }
+    }
+  ],
+  "errors": [
+    {
+      "kind": "cfw.firewalls",
+      "exception": "ClientRequestException",
+      "status_code": "403",
+      "error_code": "DEMO_PERMISSION_DENIED"
+    }
+  ],
+  "execution_failures": [],
+  "billing": {
+    "cycles": [
+      "2026-12",
+      "2026-11"
+    ],
+    "fees": [],
+    "subscriptions": []
+  },
+  "reconciliation": {
+    "rms_unmatched": [],
+    "billing_unmatched": []
+  },
+  "known_coverage_gaps": [
+    "MaaS custom endpoints and API keys: official REST examples supplied separately; not integrated into cleanup.py",
+    "CCI pods/namespaces and CCE Autopilot",
+    "BMS/DeH/DSS",
+    "classic SFS and SFS 3.0 outside CCE",
+    "GaussDB NoSQL; GaussDB MySQL backups; RDS retained backups; database recycle bins and cross-region backups",
+    "ModelArts legacy jobs, workflows, hyperclusters and new inference deployments",
+    "DLI, DRS, DataArts, MRS, ROMA, APIG",
+    "VPN, Direct Connect, global EIP, global accelerator, Cloud Connect",
+    "ER non-VPC attachments, route tables and peering",
+    "CDN/WAF/DBSS/DEW and security products beyond listed adapters",
+    "DIS, SWR, SMS, AOM and services absent from the catalog",
+    "Marketplace, support plans, reservations, savings plans, resource packages",
+    "IAM users, credentials, agencies and account itself (intentionally retained)"
+  ],
+  "zero_cost_certified": false,
+  "result": "pendencias_ou_cobertura_incompleta"
+}

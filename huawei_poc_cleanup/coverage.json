@@ -1,0 +1,1146 @@
+{
+  "catalog": [
+    {
+      "key": "as.groups",
+      "service": "as",
+      "version": "v1",
+      "list_op": "ListScalingGroups",
+      "items": "scaling_groups",
+      "id_path": "scaling_group_id",
+      "delete_op": "DeleteScalingGroup",
+      "delete_args": {
+        "scaling_group_id": "$id",
+        "force_delete": "yes"
+      },
+      "order": 10,
+      "pagination": "start_number",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "Controller; force deletion. ECS swept separately.",
+      "pre_delete": null
+    },
+    {
+      "key": "cce.clusters",
+      "service": "cce",
+      "version": "v3",
+      "list_op": "ListClusters",
+      "items": "items",
+      "id_path": "metadata.uid",
+      "delete_op": "DeleteCluster",
+      "delete_args": {
+        "cluster_id": "$id",
+        "delete_efs": "true",
+        "delete_evs": "true",
+        "delete_eni": "true",
+        "delete_net": "true",
+        "delete_obs": "false",
+        "delete_sfs": "true",
+        "delete_sfs30": "true",
+        "ondemand_node_policy": "delete",
+        "periodic_node_policy": "retain",
+        "lts_reclaim_policy": "Delete_Log_Group"
+      },
+      "order": 10,
+      "pagination": "none",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "metadata.name",
+      "note": "Cascade storage/network deletion. Periodic nodes require BSS unsubscription.",
+      "pre_delete": null
+    },
+    {
+      "key": "functiongraph.functions",
+      "service": "functiongraph",
+      "version": "v2",
+      "list_op": "ListFunctions",
+      "items": "functions",
+      "id_path": "func_urn",
+      "delete_op": "DeleteFunction",
+      "delete_args": {
+        "function_urn": "$id"
+      },
+      "order": 20,
+      "pagination": "function_marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "func_name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "modelarts.notebooks",
+      "service": "modelarts",
+      "version": "v1",
+      "list_op": "ListNotebooks",
+      "items": "data",
+      "id_path": "id",
+      "delete_op": "DeleteNotebook",
+      "delete_args": {
+        "id": "$id"
+      },
+      "order": 20,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": [
+        "StopNotebook",
+        {
+          "id": "$id"
+        }
+      ]
+    },
+    {
+      "key": "modelarts.inference",
+      "service": "modelarts",
+      "version": "v1",
+      "list_op": "ListInferServices",
+      "items": "data",
+      "id_path": "id",
+      "delete_op": "BatchDeleteInferServices",
+      "delete_args": {
+        "body": {
+          "service_ids": [
+            "$id"
+          ]
+        }
+      },
+      "order": 20,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": [
+        "StopInferService",
+        {
+          "service_id": "$id"
+        }
+      ]
+    },
+    {
+      "key": "modelarts.training",
+      "service": "modelarts",
+      "version": "v1",
+      "list_op": "ListTrainingJobs",
+      "items": "items",
+      "id_path": "metadata.id",
+      "delete_op": "DeleteTrainingJob",
+      "delete_args": {
+        "training_job_id": "$id"
+      },
+      "order": 20,
+      "pagination": "body_offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "metadata.name",
+      "note": "",
+      "pre_delete": [
+        "StopTrainingJob",
+        {
+          "training_job_id": "$id",
+          "body": {
+            "action_type": "terminate"
+          }
+        }
+      ]
+    },
+    {
+      "key": "modelarts.pools",
+      "service": "modelarts",
+      "version": "v1",
+      "list_op": "ListPools",
+      "items": "items",
+      "id_path": "metadata.name",
+      "delete_op": "DeletePool",
+      "delete_args": {
+        "pool_name": "$id"
+      },
+      "order": 35,
+      "pagination": "none",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "metadata.name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "ecs.servers",
+      "service": "ecs",
+      "version": "v2",
+      "list_op": "ListServersDetails",
+      "items": "servers",
+      "id_path": "id",
+      "delete_op": "DeleteServers",
+      "delete_args": {
+        "body": {
+          "servers": [
+            {
+              "id": "$id"
+            }
+          ],
+          "delete_publicip": true,
+          "delete_volume": true
+        }
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "ddm.instances",
+      "service": "ddm",
+      "version": "v1",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id",
+        "delete_rds_data": "true"
+      },
+      "order": 30,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "rds.instances",
+      "service": "rds",
+      "version": "v3",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "gaussdb.mysql",
+      "service": "gaussdb",
+      "version": "v3",
+      "list_op": "ListGaussMySqlInstances",
+      "items": "instances",
+      "id_path": "id",
+      "delete_op": "DeleteGaussMySqlInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "gaussdb.opengauss",
+      "service": "gaussdbforopengauss",
+      "version": "v3",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dds.instances",
+      "service": "dds",
+      "version": "v3",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dws.clusters",
+      "service": "dws",
+      "version": "v2",
+      "list_op": "ListClusters",
+      "items": "clusters",
+      "id_path": "id",
+      "delete_op": "DeleteCluster",
+      "delete_args": {
+        "cluster_id": "$id",
+        "body": {
+          "keep_last_manual_snapshot": 0
+        }
+      },
+      "order": 40,
+      "pagination": "none",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dcs.instances",
+      "service": "dcs",
+      "version": "v2",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "instance_id",
+      "delete_op": "DeleteSingleInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "kafka.instances",
+      "service": "kafka",
+      "version": "v2",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "instance_id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "rabbitmq.instances",
+      "service": "rabbitmq",
+      "version": "v2",
+      "list_op": "ListInstancesDetails",
+      "items": "instances",
+      "id_path": "instance_id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "rocketmq.instances",
+      "service": "rocketmq",
+      "version": "v2",
+      "list_op": "ListInstances",
+      "items": "instances",
+      "id_path": "instance_id",
+      "delete_op": "DeleteInstance",
+      "delete_args": {
+        "instance_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "css.clusters",
+      "service": "css",
+      "version": "v1",
+      "list_op": "ListClustersDetails",
+      "items": "clusters",
+      "id_path": "id",
+      "delete_op": "DeleteCluster",
+      "delete_args": {
+        "cluster_id": "$id"
+      },
+      "order": 40,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "cbr.backups",
+      "service": "cbr",
+      "version": "v1",
+      "list_op": "ListBackups",
+      "items": "backups",
+      "id_path": "id",
+      "delete_op": "DeleteBackup",
+      "delete_args": {
+        "backup_id": "$id"
+      },
+      "order": 50,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "cbr.vaults",
+      "service": "cbr",
+      "version": "v1",
+      "list_op": "ListVault",
+      "items": "vaults",
+      "id_path": "id",
+      "delete_op": "DeleteVault",
+      "delete_args": {
+        "vault_id": "$id"
+      },
+      "order": 55,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "rds.backups",
+      "service": "rds",
+      "version": "v3",
+      "list_op": "ListBackups",
+      "items": "backups",
+      "id_path": "id",
+      "delete_op": "DeleteManualBackup",
+      "delete_args": {
+        "backup_id": "$id"
+      },
+      "order": 35,
+      "pagination": "offset",
+      "list_args": {
+        "backup_type": "manual"
+      },
+      "parent": "rds.instances",
+      "parent_arg": "instance_id",
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "gaussdb.opengauss_backups",
+      "service": "gaussdbforopengauss",
+      "version": "v3",
+      "list_op": "ListBackups",
+      "items": "backups",
+      "id_path": "id",
+      "delete_op": "DeleteManualBackup",
+      "delete_args": {
+        "backup_id": "$id"
+      },
+      "order": 55,
+      "pagination": "offset",
+      "list_args": {
+        "backup_type": "manual"
+      },
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dds.backups",
+      "service": "dds",
+      "version": "v3",
+      "list_op": "ListBackups",
+      "items": "backups",
+      "id_path": "id",
+      "delete_op": "DeleteManualBackup",
+      "delete_args": {
+        "backup_id": "$id"
+      },
+      "order": 55,
+      "pagination": "offset",
+      "list_args": {
+        "backup_type": "Manual"
+      },
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "ddm.backups",
+      "service": "ddm",
+      "version": "v1",
+      "list_op": "ListBackups",
+      "items": "backups",
+      "id_path": "id",
+      "delete_op": "DeleteBackup",
+      "delete_args": {
+        "backup_id": "$id"
+      },
+      "order": 55,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dws.snapshots",
+      "service": "dws",
+      "version": "v2",
+      "list_op": "ListSnapshots",
+      "items": "snapshots",
+      "id_path": "id",
+      "delete_op": "DeleteSnapshot",
+      "delete_args": {
+        "snapshot_id": "$id"
+      },
+      "order": 55,
+      "pagination": "none",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "evs.snapshots",
+      "service": "evs",
+      "version": "v2",
+      "list_op": "ListSnapshots",
+      "items": "snapshots",
+      "id_path": "id",
+      "delete_op": "DeleteSnapshot",
+      "delete_args": {
+        "snapshot_id": "$id"
+      },
+      "order": 55,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "evs.volumes",
+      "service": "evs",
+      "version": "v2",
+      "list_op": "ListVolumes",
+      "items": "volumes",
+      "id_path": "id",
+      "delete_op": "DeleteVolume",
+      "delete_args": {
+        "volume_id": "$id"
+      },
+      "order": 60,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "sfsturbo.shares",
+      "service": "sfsturbo",
+      "version": "v1",
+      "list_op": "ListShares",
+      "items": "shares",
+      "id_path": "id",
+      "delete_op": "DeleteShare",
+      "delete_args": {
+        "share_id": "$id"
+      },
+      "order": 60,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "ims.images",
+      "service": "ims",
+      "version": "v2",
+      "list_op": "ListImages",
+      "items": "images",
+      "id_path": "id",
+      "delete_op": "GlanceDeleteImage",
+      "delete_args": {
+        "image_id": "$id",
+        "body": {
+          "delete_backup": true
+        }
+      },
+      "order": 60,
+      "pagination": "marker",
+      "list_args": {
+        "imagetype": "private",
+        "owner": "$domain_id"
+      },
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "nat.snat",
+      "service": "nat",
+      "version": "v2",
+      "list_op": "ListNatGatewaySnatRules",
+      "items": "snat_rules",
+      "id_path": "id",
+      "delete_op": "DeleteNatGatewaySnatRule",
+      "delete_args": {
+        "nat_gateway_id": "$data.nat_gateway_id",
+        "snat_rule_id": "$id"
+      },
+      "order": 65,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "nat.dnat",
+      "service": "nat",
+      "version": "v2",
+      "list_op": "ListNatGatewayDnatRules",
+      "items": "dnat_rules",
+      "id_path": "id",
+      "delete_op": "DeleteNatGatewayDnatRule",
+      "delete_args": {
+        "nat_gateway_id": "$data.nat_gateway_id",
+        "dnat_rule_id": "$id"
+      },
+      "order": 65,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "nat.gateways",
+      "service": "nat",
+      "version": "v2",
+      "list_op": "ListNatGateways",
+      "items": "nat_gateways",
+      "id_path": "id",
+      "delete_op": "DeleteNatGateway",
+      "delete_args": {
+        "nat_gateway_id": "$id"
+      },
+      "order": 70,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "elb.loadbalancers",
+      "service": "elb",
+      "version": "v3",
+      "list_op": "ListLoadBalancers",
+      "items": "loadbalancers",
+      "id_path": "id",
+      "delete_op": "DeleteLoadBalancerCascade",
+      "delete_args": {
+        "loadbalancer_id": "$id",
+        "body": {
+          "loadbalancer": {
+            "unbounded_pool": true,
+            "public_ip": true
+          }
+        }
+      },
+      "order": 70,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "vpcep.endpoints",
+      "service": "vpcep",
+      "version": "v1",
+      "list_op": "ListEndpoints",
+      "items": "endpoints",
+      "id_path": "id",
+      "delete_op": "DeleteEndpoint",
+      "delete_args": {
+        "vpc_endpoint_id": "$id"
+      },
+      "order": 70,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "cfw.firewalls",
+      "service": "cfw",
+      "version": "v1",
+      "list_op": "ListFirewallDetail",
+      "items": "data.records",
+      "id_path": "fw_instance_id",
+      "delete_op": "DeleteFirewall",
+      "delete_args": {
+        "resource_id": "$data.resource_id"
+      },
+      "order": 70,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "Protections/associations can block deletion; periodic billing via BSS.",
+      "pre_delete": null
+    },
+    {
+      "key": "er.attachments",
+      "service": "er",
+      "version": "v3",
+      "list_op": "ListVpcAttachments",
+      "items": "vpc_attachments",
+      "id_path": "id",
+      "delete_op": "DeleteVpcAttachment",
+      "delete_args": {
+        "er_id": "$parent_id",
+        "vpc_attachment_id": "$id"
+      },
+      "order": 75,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": "er.routers",
+      "parent_arg": "er_id",
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "er.routers",
+      "service": "er",
+      "version": "v3",
+      "list_op": "ListEnterpriseRouters",
+      "items": "instances",
+      "id_path": "id",
+      "delete_op": "DeleteEnterpriseRouter",
+      "delete_args": {
+        "er_id": "$id"
+      },
+      "order": 80,
+      "pagination": "marker",
+      "list_args": {
+        "owned_by_self": true
+      },
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "eip.addresses",
+      "service": "eip",
+      "version": "v2",
+      "list_op": "ListPublicips",
+      "items": "publicips",
+      "id_path": "id",
+      "delete_op": "DeletePublicip",
+      "delete_args": {
+        "publicip_id": "$id"
+      },
+      "order": 80,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "eip.shared_bandwidth",
+      "service": "eip",
+      "version": "v2",
+      "list_op": "ListBandwidths",
+      "items": "bandwidths",
+      "id_path": "id",
+      "delete_op": "DeleteSharedBandwidth",
+      "delete_args": {
+        "bandwidth_id": "$id"
+      },
+      "order": 85,
+      "pagination": "marker",
+      "list_args": {
+        "share_type": "WHOLE"
+      },
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "secmaster.workspaces",
+      "service": "secmaster",
+      "version": "v1",
+      "list_op": "ListWorkspaces",
+      "items": "workspaces",
+      "id_path": "id",
+      "delete_op": "DeleteWorkspace",
+      "delete_args": {
+        "workspace_id": "$id",
+        "project_id": "$project_id",
+        "permanent_delete": true
+      },
+      "order": 85,
+      "pagination": "offset",
+      "list_args": {
+        "project_id": "$project_id"
+      },
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "Workspace deletion does not itself cancel a paid SecMaster subscription.",
+      "pre_delete": null
+    },
+    {
+      "key": "lts.streams",
+      "service": "lts",
+      "version": "v2",
+      "list_op": "ListLogStream",
+      "items": "log_streams",
+      "id_path": "log_stream_id",
+      "delete_op": "DeleteLogStream",
+      "delete_args": {
+        "log_group_id": "$parent_id",
+        "log_stream_id": "$id"
+      },
+      "order": 90,
+      "pagination": "none",
+      "list_args": null,
+      "parent": "lts.groups",
+      "parent_arg": "log_group_id",
+      "name_path": "log_stream_name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "lts.groups",
+      "service": "lts",
+      "version": "v2",
+      "list_op": "ListLogGroups",
+      "items": "log_groups",
+      "id_path": "log_group_id",
+      "delete_op": "DeleteLogGroup",
+      "delete_args": {
+        "log_group_id": "$id"
+      },
+      "order": 95,
+      "pagination": "none",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "log_group_name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "smn.topics",
+      "service": "smn",
+      "version": "v2",
+      "list_op": "ListTopics",
+      "items": "topics",
+      "id_path": "topic_urn",
+      "delete_op": "DeleteTopic",
+      "delete_args": {
+        "topic_urn": "$id"
+      },
+      "order": 95,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dns.public_zones",
+      "service": "dns",
+      "version": "v2",
+      "list_op": "ListPublicZones",
+      "items": "zones",
+      "id_path": "id",
+      "delete_op": "DeletePublicZone",
+      "delete_args": {
+        "zone_id": "$id"
+      },
+      "order": 95,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "dns.private_zones",
+      "service": "dns",
+      "version": "v2",
+      "list_op": "ListPrivateZones",
+      "items": "zones",
+      "id_path": "id",
+      "delete_op": "DeletePrivateZone",
+      "delete_args": {
+        "zone_id": "$id"
+      },
+      "order": 95,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "vpc.security_groups",
+      "service": "vpc",
+      "version": "v2",
+      "list_op": "ListSecurityGroups",
+      "items": "security_groups",
+      "id_path": "id",
+      "delete_op": "DeleteSecurityGroup",
+      "delete_args": {
+        "security_group_id": "$id"
+      },
+      "order": 100,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "vpc.subnets",
+      "service": "vpc",
+      "version": "v2",
+      "list_op": "ListSubnets",
+      "items": "subnets",
+      "id_path": "id",
+      "delete_op": "DeleteSubnet",
+      "delete_args": {
+        "vpc_id": "$data.vpc_id",
+        "subnet_id": "$id"
+      },
+      "order": 100,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "vpc.vpcs",
+      "service": "vpc",
+      "version": "v2",
+      "list_op": "ListVpcs",
+      "items": "vpcs",
+      "id_path": "id",
+      "delete_op": "DeleteVpc",
+      "delete_args": {
+        "vpc_id": "$id"
+      },
+      "order": 110,
+      "pagination": "marker",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "",
+      "pre_delete": null
+    },
+    {
+      "key": "hss.quotas",
+      "service": "hss",
+      "version": "v5",
+      "list_op": "ListQuotasDetail",
+      "items": "data_list",
+      "id_path": "resource_id",
+      "delete_op": null,
+      "delete_args": {},
+      "order": 200,
+      "pagination": "offset",
+      "list_args": null,
+      "parent": null,
+      "parent_arg": null,
+      "name_path": "name",
+      "note": "Audit only: disable pay-per-use host protection and unsubscribe paid quotas in HSS/BSS.",
+      "pre_delete": null
+    }
+  ],
+  "known_coverage_gaps": [
+    "MaaS custom endpoints and API keys: official REST examples supplied separately; not integrated into cleanup.py",
+    "CCI pods/namespaces and CCE Autopilot",
+    "BMS/DeH/DSS",
+    "classic SFS and SFS 3.0 outside CCE",
+    "GaussDB NoSQL; GaussDB MySQL backups; RDS retained backups; database recycle bins and cross-region backups",
+    "ModelArts legacy jobs, workflows, hyperclusters and new inference deployments",
+    "DLI, DRS, DataArts, MRS, ROMA, APIG",
+    "VPN, Direct Connect, global EIP, global accelerator, Cloud Connect",
+    "ER non-VPC attachments, route tables and peering",
+    "CDN/WAF/DBSS/DEW and security products beyond listed adapters",
+    "DIS, SWR, SMS, AOM and services absent from the catalog",
+    "Marketplace, support plans, reservations, savings plans, resource packages",
+    "IAM users, credentials, agencies and account itself (intentionally retained)"
+  ],
+  "maas_documented_rest_examples": [
+    {
+      "operation": "Querying Custom Endpoints",
+      "method": "GET",
+      "path": "/v1/{project_id}/maas/services/custom-endpoint/endpoint",
+      "expected_status": 200,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0015.html",
+      "constraint": "CN-Hong Kong only"
+    },
+    {
+      "operation": "Enabling or Disabling an Endpoint",
+      "method": "PUT",
+      "path": "/v1/{project_id}/maas/services/custom-endpoint/control/{custom_endpoint_id}",
+      "body": {
+        "action": "deactivate"
+      },
+      "expected_status": 204,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0017.html",
+      "constraint": "CN-Hong Kong only"
+    },
+    {
+      "operation": "Deleting an Endpoint",
+      "method": "DELETE",
+      "path": "/v1/{project_id}/maas/services/custom-endpoint/endpoint/{custom_endpoint_id}",
+      "expected_status": 204,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/api-maas-0016.html",
+      "constraint": "CN-Hong Kong only"
+    },
+    {
+      "operation": "Querying the API Key List",
+      "method": "GET",
+      "path": "/v2/{project_id}/maas/api-auth/api-keys",
+      "query": {
+        "offset": 0,
+        "limit": 30,
+        "order": "desc",
+        "sort_by": "create_at"
+      },
+      "expected_status": 200,
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/ListApiKeysV2.html",
+      "permission": "modelarts:apiKey:list"
+    },
+    {
+      "operation": "Deleting an API Key",
+      "method": "DELETE",
+      "path": "/v1/{project_id}/maas/api-auth/api-keys/{key_id}",
+      "expected_status": 200,
+      "expected_result": "success",
+      "source": "https://support.huaweicloud.com/intl/en-us/api-maas/DeleteApiKey.html",
+      "permission": "modelarts:apiKey:delete"
+    }
+  ],
+  "maas_integrated_in_cleanup": false
+}
