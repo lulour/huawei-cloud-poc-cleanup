@@ -1,6 +1,6 @@
 # Huawei Cloud PoC Cleanup
 
-Kit de encerramento de provas de conceito em uma conta exclusiva da Huawei Cloud pública. Versão 1.1.0, preparada em 03/12/2026. *English version below.*
+Kit de encerramento de provas de conceito em uma conta exclusiva da Huawei Cloud pública. Versão 1.1.0, preparada em 03/12/2026. ***English version below.***
 
 ## Baixar e testar
 
